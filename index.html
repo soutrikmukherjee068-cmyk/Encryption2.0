@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BinaryVault | Secure Converter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#a855f7',
+                        dark: '#0f172a',
+                        darker: '#020617'
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-darker text-gray-200 font-sans antialiased overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-darker/80 backdrop-blur-md border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-primary text-2xl"></i>
+                    <span class="font-bold text-xl tracking-wider">Binary<span class="text-primary">Vault</span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-24 pb-12 px-4 min-h-screen flex flex-col items-center justify-center">
+        
+        <!-- Hero Section -->
+        <div class="text-center mb-10 max-w-2xl">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-pink-500">
+                Encode & Secure
+            </h1>
+            <p class="text-gray-400 text-lg">
+                Convert text to binary with an extra layer of military-grade encryption. 
+                Supports English, Bengali, and more!
+            </p>
+        </div>
+
+        <!-- Converter Card -->
+        <div class="w-full max-w-4xl bg-gray-900/50 backdrop-blur-xl border border-gray-800 rounded-2xl p-6 md:p-10 shadow-2xl relative overflow-hidden">
+            <!-- Decorative Glow -->
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-50"></div>
+
+            <!-- Time Lock Selector -->
+            <div class="mb-6">
+                <label class="block text-sm font-medium text-gray-400 uppercase tracking-wider mb-2">Time Lock Period</label>
+                <div class="relative">
+                    <select id="timeLockSelect" class="w-full bg-gray-950 border border-gray-700 rounded-xl p-4 text-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition appearance-none cursor-pointer">
+                        <option value="" disabled selected>Select Time Period...</option>
+                        <option value="0">No Time (Permanent)</option>
+                        <option value="600000">10 Minutes</option>
+                        <option value="36000000">10 Hours</option>
+                        <option value="864000000">10 Days</option>
+                    </select>
+                    <div class="absolute inset-y-0 right-0 flex items-center px-4 pointer-events-none">
+                        <i class="fa-solid fa-chevron-down text-gray-500"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Input Section -->
+                <div class="space-y-4">
+                    <label class="block text-sm font-medium text-gray-400 uppercase tracking-wider">Input Message</label>
+                    <textarea id="inputText" rows="6" class="w-full bg-gray-950 border border-gray-700 rounded-xl p-4 text-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition resize-none placeholder-gray-700" placeholder="Type something here... (English, Bengali, etc.)"></textarea>
+                    
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs text-gray-500" id="charCount">0 chars</span>
+                        <button onclick="clearFields()" class="text-xs text-red-400 hover:text-red-300">Clear</button>
+                    </div>
+                </div>
+
+                <!-- Output Section -->
+                <div class="space-y-4 relative">
+                    <label class="block text-sm font-medium text-secondary uppercase tracking-wider">Encrypted Binary</label>
+                    <div class="relative">
+                        <textarea id="outputBinary" rows="6" class="w-full bg-gray-950 border border-gray-800 rounded-xl p-4 text-lg font-mono text-secondary focus:ring-2 focus:ring-secondary focus:border-transparent outline-none transition resize-none placeholder-gray-800" placeholder="Paste encrypted binary here or click Encrypt to generate..."></textarea>
+                        <button onclick="copyToClipboard()" class="absolute top-3 right-3 p-2 bg-gray-800 hover:bg-gray-700 rounded-lg text-gray-400 hover:text-white transition">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs text-gray-500" id="binaryCount">0 bits</span>
+                    </div>
+                </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-8 flex justify-center gap-4">
+                <button onclick="convertToBinary()" class="px-8 py-3 bg-primary hover:bg-indigo-600 text-white rounded-xl font-bold shadow-lg shadow-indigo-500/30 transition transform hover:-translate-y-1">
+                    <i class="fa-solid fa-code mr-2"></i>Encrypt to Binary
+                </button>
+                <button onclick="convertToText()" class="px-8 py-3 bg-gray-800 hover:bg-gray-700 text-white rounded-xl font-bold border border-gray-700 transition transform hover:-translate-y-1">
+                    <i class="fa-solid fa-unlock mr-2"></i>Decrypt to Text
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-gray-800 border border-gray-700 text-white px-6 py-3 rounded-lg shadow-xl transform translate-y-20 opacity-0 transition-all duration-300 z-[110]">
+        <span id="toastMsg">Action Successful</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
